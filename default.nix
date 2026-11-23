@@ -7,6 +7,8 @@
   wrapQtAppsHook,
   e2fsprogs,
   gst_all_1,
+  libde265,
+  pipewire,
   pulseaudio-qt,
   qtwebengine,
   ...
@@ -14,11 +16,11 @@
 
 stdenv.mkDerivation {
   pname = "designer3";
-  version = "1.0.0";
+  version = "1.0.9";
 
   src = fetchurl {
     url = "https://download.fotobuch.de/designer3-setups/Designer3_linux64_installer.run";
-    hash = "sha256-SWKez369vXXHkZekkjyF9hDIis4UYpvQ6Iv6No+DfrI=";
+    hash = "sha256-TUWPAeY1OjBbvLKZMtc2dCKVHyolFpzSY1qtGJAXno8=";
   };
 
   nativeBuildInputs = [
@@ -34,6 +36,8 @@ stdenv.mkDerivation {
     e2fsprogs
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base
+    libde265
+    pipewire
     pulseaudio-qt
     qtwebengine
   ];
@@ -47,6 +51,6 @@ stdenv.mkDerivation {
     cp -R */* $out/lib
 
     makeWrapper $out/lib/Designer3 $out/bin/designer3 \
-      --set LD_LIBRARY_PATH $out/lib \
+      --set LD_LIBRARY_PATH "$out/lib:${pipewire}/lib" \
   '';
 }
