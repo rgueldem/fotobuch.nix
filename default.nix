@@ -16,11 +16,11 @@
 
 stdenv.mkDerivation {
   pname = "designer3";
-  version = "1.0.9";
+  version = "1.0.10";
 
   src = fetchurl {
     url = "https://download.fotobuch.de/designer3-setups/Designer3_linux64_installer.run";
-    hash = "sha256-TUWPAeY1OjBbvLKZMtc2dCKVHyolFpzSY1qtGJAXno8=";
+    hash = "sha256-TmSaIVEhsUMzOXpxbyG63EB/xkZkr7iDdA7zKbqIGbc=";
   };
 
   nativeBuildInputs = [
